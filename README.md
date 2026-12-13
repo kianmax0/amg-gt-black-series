@@ -27,7 +27,7 @@
   <kbd>X</kbd>&nbsp;Exploded&nbsp;view &nbsp; <kbd>T</kbd>&nbsp;Labels &nbsp; <kbd>?</kbd>&nbsp;Controls
 </p>
 
-Drag to orbit, scroll to zoom or click a door, the hood or a lamp. In exploded view, press play to watch the pistons move.
+Drag to orbit, scroll to zoom and click parts to interact. Press Play in exploded view to animate the V8.
 
 <details>
 <summary>Run locally · Node.js 24</summary>
