@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f3ed" />
+    <meta
+      name="description"
+      content="Explore the Mercedes-AMG GT Black Series in 3D. Open the doors, start the V8 and take the car apart."
+    />
+    <meta property="og:title" content="AMG GT Black Series · Clubsport" />
+    <meta
+      property="og:description"
+      content="Open the hood, rev the V8 and explore the 3D model in an animated exploded view."
+    />
+    <meta property="og:image" content="./cover.jpg" />
+    <meta property="og:type" content="website" />
+    <script>
+      document.documentElement.classList.add('m-enter')
+    </script>
+    <title>AMG GT Black Series · Clubsport</title>
+    <link rel="icon" href="./amg.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <script>
+      document.body.classList.add('loading')
+    </script>
+    <main id="app">
+      <a class="skip" href="#controls">Skip to controls</a>
+      <img id="cover" src="./cover.jpg" alt="Obsidian Black AMG GT Black Series on ivory paper" />
+      <canvas
+        id="scene"
+        role="img"
+        aria-label="3D car. Drag to orbit, scroll to zoom and double-click to reset. Press ? for controls."
+      ></canvas>
+      <canvas id="effects" aria-hidden="true"></canvas>
+      <div id="partHint" hidden aria-hidden="true"></div>
+      <div id="tags" aria-hidden="true"></div>
+      <div id="load" role="status">
+        <span>GT BLACK SERIES</span>
+        <div><i></i></div>
+      </div>
+      <button id="skip" hidden>Skip intro <i data-lucide="skip-forward"></i></button>
+      <div id="interface">
+        <header>
+          <h1><img src="./amg.svg" alt="AMG" /><span>GT BLACK SERIES</span></h1>
+          <div id="actions" class="row">
+            <button id="audio" data-tip="Sound" aria-label="Toggle sound">
+              <i data-lucide="volume-2"></i>
+            </button>
+            <button id="export" data-tip="Save wallpaper" aria-label="Save wallpaper">
+              <i data-lucide="camera"></i>
+            </button>
+            <button id="full" data-tip="Full screen" aria-label="Full screen">
+              <i data-lucide="maximize"></i>
+            </button>
+            <button id="more" data-tip="More" aria-expanded="false" aria-label="More" aria-controls="menu">
+              <i data-lucide="ellipsis"></i>
+            </button>
+          </div>
+        </header>
+        <nav id="menu" class="paper" hidden>
+          <button id="hide"><i data-lucide="eye-off"></i>Hide controls<kbd>H</kbd></button>
+          <button id="replay"><i data-lucide="clapperboard"></i>Replay intro<kbd>I</kbd></button>
+          <button id="reset"><i data-lucide="rotate-ccw"></i>Reset car<kbd>R</kbd></button>
+          <button id="help"><i data-lucide="circle-help"></i>Controls<kbd>?</kbd></button>
+        </nav>
+        <div class="row" id="driveHUD" hidden>
+          <button id="mode" data-tip="Change exhaust mode" aria-label="Change exhaust mode">Comfort</button>
+          <div class="revs">
+            <b id="rpm">0000</b> <small>RPM</small>
+            <div><i id="needle"></i></div>
+          </div>
+          <button id="pedal">Hold to rev <kbd>Space</kbd></button>
+        </div>
+        <footer id="controls" tabindex="-1">
+          <div id="colors" class="row">
+            <button id="black" aria-label="Obsidian Black" data-tip="Obsidian Black" aria-pressed="true">
+              <i></i>
+            </button>
+            <button id="silver" aria-label="Silver White" data-tip="Silver White" aria-pressed="false">
+              <i></i>
+            </button>
+            <span id="paintName">Obsidian Black</span>
+          </div>
+          <div id="dock" class="row">
+            <button id="start" aria-label="Start engine" data-tip="Start engine · E">
+              <i data-lucide="power"></i>
+            </button>
+            <span class="sep" aria-hidden="true"></span>
+            <button id="lab" data-tip="Exploded view · X" aria-label="Exploded view">
+              <i data-lucide="layers"></i>
+            </button>
+            <button id="rotate" aria-label="Auto orbit" data-tip="Auto orbit · A">
+              <i data-lucide="rotate-3d"></i>
+            </button>
+          </div>
+          <div class="row" id="benchbar" hidden>
+            <button id="leave" aria-label="Back to car" data-tip="Back to car · X">
+              <i data-lucide="arrow-left"></i>
+            </button>
+            <div id="splitter" class="row">
+              <input
+                id="amount"
+                aria-label="Exploded view progress"
+                type="range"
+                step=".001"
+                min="0"
+                max="1"
+                value="0"
+              />
+              <output for="amount" id="pct">0%</output>
+            </div>
+            <button id="motion" data-tip="Play animation" aria-label="Play animation">
+              <i data-lucide="play"></i>
+            </button>
+            <button id="annotate" aria-label="Part labels" data-tip="Part labels · T">
+              <i data-lucide="tags"></i>
+            </button>
+          </div>
+        </footer>
+      </div>
+      <div id="note" role="status"></div>
+      <dialog class="paper">
+        <form method="dialog">
+          <button aria-label="Close" autofocus><i data-lucide="x"></i></button>
+        </form>
+        <h2>Controls</h2>
+        <dl>
+          <dt>Drag / scroll</dt>
+          <dd>Orbit / zoom</dd>
+          <dt>Right-drag</dt>
+          <dd>Pan</dd>
+          <dt>Double-click</dt>
+          <dd>Recenter on empty space</dd>
+          <dt>Click a part</dt>
+          <dd>Doors, lamps, hood or exposed engine</dd>
+          <dt>E / Space</dt>
+          <dd>Start or stop / hold to rev</dd>
+          <dt>1 / 2 / 3 / L</dt>
+          <dd>Doors, hood and lights</dd>
+          <dt>← → / A</dt>
+          <dd>Turn the car / auto orbit</dd>
+          <dt>X / T</dt>
+          <dd>Exploded view / labels</dd>
+          <dt>Space in exploded view</dt>
+          <dd>Play or pause the mechanisms</dd>
+          <dt>H / Esc</dt>
+          <dd>Hide controls / go back</dd>
+          <dt>I / R</dt>
+          <dd>Replay intro / reset car</dd>
+        </dl>
+        <p>
+          Clubsport concept with illustrative internals. The soundtrack mixes recorded V8 samples with
+          synthesized engine tones.
+        </p>
+      </dialog>
+      <noscript
+        ><p class="fallback">Enable JavaScript to rotate the car and explore its parts.</p></noscript
+      >
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

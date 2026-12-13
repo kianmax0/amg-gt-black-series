@@ -1,0 +1,30 @@
+AMG GT Black Series · Clubsport
+Interactive 3D illustration. Unofficial concept. No affiliation with Mercedes-Benz or Mercedes-AMG.
+
+Geometry and effects
+The vehicle, wheels, cabin, engine and running gear are custom procedural geometry.
+The body proportions are stylised. The engine, chassis and other assemblies are illustrative.
+No commercial game or third-party vehicle mesh is included.
+Reference material (not redistributed)
+https://www.formula1.com/en/latest/article/gallery-view-the-brand-new-2022-mercedes-amg-and-aston-martin-safety-cars.by1zPbpzf1lgWrJKBSJxl
+https://www.goodwood.com/grr/f1/the-new-f1-safety-car-is-an-amg-gt-black-series/
+https://media.mbusa.com/news/2021-mercedes-amg-gt-black-series-quick-reference-guide
+https://www.mbusa.com/content/dam/mb-nafta/us/brochures/pdf/MY21_AMG_GT_Family_WebPDF_02.24.21.pdf#page=30
+https://www.ilusso.com/used-vehicle-2021-mercedes-benz-amg-gt-black-series-c-353/
+
+Audio — v8.wav
+“Open header V8 cars idling and revving” by holderall, Freesound, 2018-06-14
+https://freesound.org/people/holderall/sounds/432508/
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Source excerpt begins at 21.15 s. Filtered, converted to mono, crossfaded and normalised.
+The sample is of other V8 engines. It is not a recording of the M178 LS2.
+Additional audio layers use Web Audio synthesis.
+
+AMG wordmark — amg.svg
+Mercedes-AMG, via Wikimedia Commons. Public domain text logo per file page. ViewBox adapted.
+https://commons.wikimedia.org/wiki/File:AMG_logo.svg
+The AMG wordmark and Mercedes-Benz three-pointed star are trademarks of their respective owners.
+
+Runtime
+Three.js — https://threejs.org/ — see THREE-LICENSE.txt
+Lucide — https://lucide.dev/ — see LUCIDE-LICENSE.txt
