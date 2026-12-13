@@ -1,6 +1,7 @@
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { Mesh } from 'three'
+import { modelName } from '../src/mechanics'
 import { batch, car, palettes } from './model/shape'
 import { body } from './model/body'
 import { running } from './model/running'
@@ -14,7 +15,7 @@ class Reader {
   }
 }
 Object.assign(globalThis, { FileReader: Reader })
-car.name = 'Clubsport'
+car.name = modelName
 car.userData.tones = Object.values(palettes)
 body()
 running()
@@ -32,5 +33,5 @@ car.traverse((o) => {
 })
 const data = (await new GLTFExporter().parseAsync(car, { binary: true, trs: true })) as ArrayBuffer
 mkdirSync('dist', { recursive: true })
-writeFileSync('dist/Clubsport.glb', new Uint8Array(data))
+writeFileSync(`dist/${modelName}.glb`, new Uint8Array(data))
 console.log(count, 'meshes', tris, 'triangles', data.byteLength, 'bytes')

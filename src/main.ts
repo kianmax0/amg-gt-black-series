@@ -23,7 +23,7 @@ import {
   X,
 } from 'lucide'
 import { press } from './ink'
-import { Assembly, ease } from './mechanics'
+import { Assembly, ease, modelName } from './mechanics'
 import { CameraRig } from './camera'
 import { Print } from './print'
 import { Exhaust } from './sound'
@@ -90,11 +90,12 @@ async function main() {
     fallback('The ink shader could not start. Use a browser with WebGL 2 enabled.')
   }
   const load = document.querySelector<HTMLElement>('#load i')!
+  const modelUrl = `${import.meta.env.DEV ? './dist/' : './'}${modelName}.glb`
   const car = (
-    await new GLTFLoader().loadAsync(import.meta.env.DEV ? './dist/Clubsport.glb' : './Clubsport.glb', (e) => {
+    await new GLTFLoader().loadAsync(modelUrl, (e) => {
       if (e.total) load.style.width = (100 * e.loaded) / e.total + '%'
     })
-  ).scene.getObjectByName('Clubsport')!
+  ).scene.getObjectByName(modelName)!
   scene.add(car)
   u.palette.value = (car.userData.tones as number[]).map(
     (n) => new T.Vector3((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255),
@@ -294,8 +295,8 @@ async function main() {
         const l = document.createElement('a'),
           url = URL.createObjectURL(b)
         l.href = url
-        l.download =
-          'AMG-GT-' + paints[finish].replaceAll(' ', '') + (lab ? '-exploded-' : '-') + Date.now() + '.png'
+        const color = paints[finish].toLowerCase().replaceAll(' ', '-')
+        l.download = `${modelName}-${color}${lab ? '-exploded' : ''}-${Date.now()}.png`
         l.click()
         setTimeout(() => URL.revokeObjectURL(url), 4000)
         say('Saved ' + w + ' × ' + h)

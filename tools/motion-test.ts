@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { upper, side, F, R } from './model/profile'
-import { linkage } from '../src/mechanics'
+import { linkage, modelName } from '../src/mechanics'
 import { readFileSync } from 'node:fs'
-const bytes = readFileSync('dist/Clubsport.glb')
+const bytes = readFileSync(`dist/${modelName}.glb`)
 assert.equal(bytes.toString('ascii', 0, 4), 'glTF')
 assert.equal(bytes.readUInt32LE(8), bytes.byteLength)
 const { nodes, meshes, accessors } = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)))
 const names = new Set(nodes.map((node: { name: string }) => node.name))
 assert.equal(nodes.length, names.size)
+assert(names.has(modelName))
 for (const part of [
   'doorL',
   'doorR',

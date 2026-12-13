@@ -1,9 +1,9 @@
 import * as T from 'three'
-import { Assembly, Point } from './mechanics'
+import { Assembly, modelName, Point } from './mechanics'
 // All lettering stays attached to its respective moving part.
 export async function lettering(a: Assembly) {
   const mark = new Image()
-  mark.src = './amg.svg'
+  mark.src = `./${modelName}.svg`
   await mark.decode()
   function print(width: number, height: number, draw: (c: CanvasRenderingContext2D) => void) {
     const badge = document.createElement('canvas')
@@ -88,7 +88,7 @@ export async function lettering(a: Assembly) {
       c.translate(768, 768)
       c.textAlign = 'center'
       for (const [text, angle, pt] of [
-        ['CLUBSPORT', 0, 43],
+        ['GT BLACK SERIES', 0, 39],
         ['SPORT  CUP', Math.PI, 41],
         [front ? '285/35 ZR 19' : '335/30 ZR 20', Math.PI * 0.5, 25],
         ['RADIAL  TUBELESS', Math.PI * 1.5, 24],

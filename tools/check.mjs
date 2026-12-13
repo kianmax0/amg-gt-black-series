@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-const output = process.env.OUT || mkdtempSync(tmpdir() + '/clubsport-')
+const output = process.env.OUT || mkdtempSync(tmpdir() + '/amg-gt-black-series-')
 mkdirSync(output, { recursive: true })
 const cache = homedir() + '/Library/Caches/ms-playwright'
 const exe =
@@ -25,7 +25,7 @@ const exe =
         .find((i) => existsSync(i))
     : undefined)
 const srv = spawn(process.execPath, ['tools/server.mjs', '--no-open'], {
-  env: { ...process.env, AMG_PORT: '0' },
+  env: { ...process.env, AMG_GT_BLACK_SERIES_PORT: '0' },
 })
 let browser
 try {
@@ -81,6 +81,7 @@ try {
   }
   const exportShot = async (name) => {
     const [file] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), click('#export')])
+    assert(file.suggestedFilename().startsWith(`amg-gt-black-series-${name}-`))
     const path = resolve(output, name + '.png')
     await file.saveAs(path)
     const png = readFileSync(path)
@@ -92,6 +93,7 @@ try {
   await page.waitForSelector('canvas[data-ready]', { timeout: 20000 })
   await page.waitForFunction(() => !document.body.classList.contains('intro'), null, { timeout: 9500 })
   assert.deepEqual(bad, [])
+  assert.equal(await page.title(), 'AMG GT Black Series')
   assert.equal(await page.evaluate(() => document.documentElement.lang), 'en')
   await state('black')
   const controls = async (container) =>

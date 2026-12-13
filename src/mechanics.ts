@@ -1,4 +1,5 @@
 import * as T from 'three'
+export const modelName = 'amg-gt-black-series'
 const { sin, cos, sqrt, atan2, PI } = Math
 const clamp = (x: number) => Math.min(Math.max(x, 0), 1)
 export function ease(x: number) {

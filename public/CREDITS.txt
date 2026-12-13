@@ -1,4 +1,4 @@
-AMG GT Black Series · Clubsport
+AMG GT Black Series
 Interactive 3D illustration. Unofficial concept. No affiliation with Mercedes-Benz or Mercedes-AMG.
 
 Geometry and effects
@@ -20,7 +20,7 @@ Source excerpt begins at 21.15 s. Filtered, converted to mono, crossfaded and no
 The sample is of other V8 engines. It is not a recording of the M178 LS2.
 Additional audio layers use Web Audio synthesis.
 
-AMG wordmark — amg.svg
+AMG wordmark — amg-gt-black-series.svg
 Mercedes-AMG, via Wikimedia Commons. Public domain text logo per file page. ViewBox adapted.
 https://commons.wikimedia.org/wiki/File:AMG_logo.svg
 The AMG wordmark and Mercedes-Benz three-pointed star are trademarks of their respective owners.
